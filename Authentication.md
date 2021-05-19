@@ -1,1 +1,0 @@
-This page wil have all the codes and methods of authentication using the sdk
