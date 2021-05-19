@@ -22,7 +22,7 @@ Payment object contains all relevant information about a single payment. API met
 | country | private string | Country of customer. ISO 3166-2 alpha-2 country code. |
 | paymentMethod | private string | Can be either "card" or "recurring" |
 | paymentInstrument | private PaymentInstrumentInterface | Instrument describing payment method |
-| authorizeData | private string | Used to provide additional information (PATCH verb) once customer completes authorization process. |
+| authorizeData | private string | Used to provide authenticate on older versions. This parameter is deprecated. |
 | authorizationInformation | private AuthorizationInformation | authorization object returned in case additional payment authorization is needed (i.e. payment status is pending) |
 | threeDS2AuthorizationInformation | private ThreeDS2AuthorizationInformation | Will contain authorization information in case payment pending under 3ds v2 authorization |
 
