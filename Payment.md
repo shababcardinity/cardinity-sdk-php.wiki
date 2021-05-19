@@ -1,7 +1,7 @@
 ## Payment
 
 class Payment
-extends [ResultObject](#ResultObject)<br>
+extends [ResultObject](../ResultObject)<br>
 
 Payment object contains all relevant information about a single payment. API method for Payment\Create will generate a Payment obj.
 
