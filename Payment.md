@@ -27,6 +27,8 @@ Payment object contains all relevant information about a single payment. API met
 | threeDS2AuthorizationInformation | private [ThreeDS2AuthorizationInformation](ThreeDS2AuthorizationInformation) | Will contain authorization information in case payment pending under 3ds v2 authorization |
 
 
+
+
 #### Getter Methods
 | Name          | Return Type   | Description   |
 | ------------- | ------------- | ------------- |
@@ -35,10 +37,10 @@ Payment object contains all relevant information about a single payment. API met
 | getCurrency() | public double | Returns currency of payment |
 | getCreated() | public string | Gets created date of payment |
 | getType() | public string | Gets type of payment |
-| getLive() | public string | Return true if payment is live. False if test |
-| getSettle() | public string |  |
+| getLive() | public boolean | Return true if payment is live. False if test |
+| getSettle() | public boolean | True purchase, False authorization |
 | getStatus() | public string | Return status of payment. (Can be either "pending" , "approved" or "declined" ) |
-| getError() | public string |  |
+| getError() | public string | Human readable error if any |
 | getOrderId() | public string |  |
 | getDescription() | public string |  |
 | getCountry() | public string |  |
@@ -52,3 +54,15 @@ Payment object contains all relevant information about a single payment. API met
 | isPending() | public boolean | Return true if payment is pending and authorization is needed |
 | isApproved() | public boolean | Return true if payment approved |
 | isDeclined() | public boolean | Return true if payment rejected |
+
+
+
+| setId(string $id) | public void | Sets ID of payment |
+| setAmount(string $id) | public void | Sets amount value of payment |
+| setCurrency(string $id) | public void | Sets currency of payment |
+| setCreated(string $id) | public void | Sets created date of payment |
+| setType(string $id) | public void | Sets type of payment |
+| setLive(boolean $id) | public void | Sets live status of payment |
+| setSettle(boolean $id) | public void |  |
+| setStatus(string $id) | public void | Can be either "pending" , "approved" or "declined" |
+| setSettle(boolean $id) | public void |  |
