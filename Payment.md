@@ -26,8 +26,7 @@ Payment object contains all relevant information about a single payment. API met
 | authorizationInformation | private [AuthorizationInformation](AuthorizationInformation) | authorization object returned in case additional payment authorization is needed (i.e. payment status is pending) |
 | threeDS2AuthorizationInformation | private [ThreeDS2AuthorizationInformation](ThreeDS2AuthorizationInformation) | Will contain authorization information in case payment pending under 3ds v2 authorization |
 
-
-
+***
 
 #### Getter Methods
 | Name          | Return Type   | Description   |
@@ -47,22 +46,10 @@ Payment object contains all relevant information about a single payment. API met
 | getPaymentMethod() | public string |  |
 | getPaymentInstrument() | public [PaymentInstrumentInterface](PaymentInstrumentInterface) |  |
 | getAuthorizeData() | public string | Deprecated. shound not be used. Use getAuthorizationInformation instead  |
-| getAuthorizationInformation() | public [AuthorizationInformation](AuthorizationInformation) | Gets AuthorizationInformation |
-| getThreeds2Data() | public ThreeDS2AuthorizationInformation | Gets [ThreeDS2AuthorizationInformation](ThreeDS2AuthorizationInformation) |
+| getAuthorizationInformation() | public [AuthorizationInformation](AuthorizationInformation) | Gets [AuthorizationInformation](AuthorizationInformation) |
+| getThreeds2Data() | public [ThreeDS2AuthorizationInformation](ThreeDS2AuthorizationInformation) | Gets [ThreeDS2AuthorizationInformation](ThreeDS2AuthorizationInformation) |
 | isThreedsV1() | public boolean | Return true if the payment is 3D secure v1 authorization |
 | isThreedsV2() | public boolean | Return true if the payment is 3D secure v2 authorization |
 | isPending() | public boolean | Return true if payment is pending and authorization is needed |
 | isApproved() | public boolean | Return true if payment approved |
 | isDeclined() | public boolean | Return true if payment rejected |
-
-
-
-| setId(string $id) | public void | Sets ID of payment |
-| setAmount(string $id) | public void | Sets amount value of payment |
-| setCurrency(string $id) | public void | Sets currency of payment |
-| setCreated(string $id) | public void | Sets created date of payment |
-| setType(string $id) | public void | Sets type of payment |
-| setLive(boolean $id) | public void | Sets live status of payment |
-| setSettle(boolean $id) | public void |  |
-| setStatus(string $id) | public void | Can be either "pending" , "approved" or "declined" |
-| setSettle(boolean $id) | public void |  |
