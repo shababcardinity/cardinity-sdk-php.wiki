@@ -22,6 +22,7 @@ Settlement is used to complete a transaction that his been authorized but not se
 | orderId | private string | Must be between 2 and 50 character. Provided by merchant. |
 | description | private string | Maximum 255 characters |
 
+***
 
 #### Methods
 | Name          | Return Type   | Description   |
