@@ -27,8 +27,28 @@ Payment object contains all relevant information about a single payment. API met
 | threeDS2AuthorizationInformation | private [ThreeDS2AuthorizationInformation](ThreeDS2AuthorizationInformation) | Will contain authorization information in case payment pending under 3ds v2 authorization |
 
 
-#### Methods
+#### Getter Methods
 | Name          | Return Type   | Description   |
 | ------------- | ------------- | ------------- |
 | getId() | public string | Returns payment ID |
-| setId(string $id) | public void | Sets ID of payment |
+| getAmount() | public double | Returns Amount |
+| getCurrency() | public double | Returns currency of payment |
+| getCreated() | public string | Gets created date of payment |
+| getType() | public string | Gets type of payment |
+| getLive() | public string | Return true if payment is live. False if test |
+| getSettle() | public string |  |
+| getStatus() | public string | Return status of payment. (Can be either "pending" , "approved" or "declined" ) |
+| getError() | public string |  |
+| getOrderId() | public string |  |
+| getDescription() | public string |  |
+| getCountry() | public string |  |
+| getPaymentMethod() | public string |  |
+| getPaymentInstrument() | public [PaymentInstrumentInterface](PaymentInstrumentInterface) |  |
+| getAuthorizeData() | public string | Deprecated. shound not be used. Use getAuthorizationInformation instead  |
+| getAuthorizationInformation() | public [AuthorizationInformation](AuthorizationInformation) | Gets AuthorizationInformation |
+| getThreeds2Data() | public ThreeDS2AuthorizationInformation | Gets [ThreeDS2AuthorizationInformation](ThreeDS2AuthorizationInformation) |
+| isThreedsV1() | public boolean | Return true if the payment is 3D secure v1 authorization |
+| isThreedsV2() | public boolean | Return true if the payment is 3D secure v2 authorization |
+| isPending() | public boolean | Return true if payment is pending and authorization is needed |
+| isApproved() | public boolean | Return true if payment approved |
+| isDeclined() | public boolean | Return true if payment rejected |
