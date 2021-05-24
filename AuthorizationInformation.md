@@ -13,7 +13,7 @@ To perform 3d secure authorization the [AuthorizationInformation](AuthorizationI
 | getData() | public string | Authorization data that will accompany the request |
 
 
-<br/>
+
 ####Example
 
 It is retrieved by
