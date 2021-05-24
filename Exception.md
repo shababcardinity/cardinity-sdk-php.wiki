@@ -1,6 +1,6 @@
 ## Exception
 
-namespace Cardinity\Exception
+namespace Cardinity\[Exception](Exception)
 
 
 Exception objects are used to identify problems when they occur.
