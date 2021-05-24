@@ -16,11 +16,9 @@ Exception objects are used to identify problems when they occur.
 | NotAcceptable | 406 | Not Acceptable – Wrong Accept headers sent in the request. |
 | NotFound | 404 | Not Found – The specified resource could not be found. |
 | RequestTimeout | 0 | |
-| ServiceUnavailable | 503 | Service Unavailable – We’re temporarily off-line for
-    maintenance. Please try again later. |
+| ServiceUnavailable | 503 | Service Unavailable – We’re temporarily off-line for maintenance. Please try again later. |
 | Unauthorized | 401 | Unauthorized – Your authorization information was missing or wrong. |
-| ValidationFailed | 400 | Bad Request – Your request contains field or business
-    logic validation errors or provided JSON is malformed. |
+| ValidationFailed | 400 | Bad Request – Your request contains field or business logic validation errors or provided JSON is malformed. |
 
 #### Example
 
