@@ -57,9 +57,10 @@ Payment object contains all relevant information about a single payment. API met
 
 Below example creates a [Client](Client) and executes the [Payment/Create](Payment) method
 
-Creating the client
+Create client
 
-`<?php
+```PHP
+<?php
 
 use Cardinity\Client;
 use Cardinity\Method\Payment;
@@ -68,12 +69,14 @@ use Cardinity\Exception;
 $client = Client::create([
     'consumerKey' => 'YOUR_CONSUMER_KEY',
     'consumerSecret' => 'YOUR_CONSUMER_SECRET',
-]);`
+]);
+```
+
+Create the payment object
 
 
-Creating the payment object
-
-`$method = new Payment\Create([
+```PHP
+$method = new Payment\Create([
     'amount' => 50.00,
     'currency' => 'EUR',
     'settle' => false,
@@ -101,11 +104,13 @@ Creating the payment object
             "time_zone" => -60
         ],
     ],
-]);`
+]);
+```
+In case payment could not be processed exception will be thrown.
+See Error Codes section for detailed list.
 
-In case payment could not be processed exception will be thrown. See Error Codes section for detailed list. Calling the method should be handled with try catch.
-
-`try {
+```PHP
+try {
     /** @type Cardinity\Method\Payment\Payment */
       $payment = $client->call($method);
       $status = $payment->getStatus();
@@ -149,4 +154,6 @@ In case payment could not be processed exception will be thrown. See Error Codes
           $exception->getMessage(),
           //$exception->getPrevious()->getMessage()
       ];
-  }`
+  }
+```
+There are other exceptions. For a full list and example of capturing all available 0here [Exception](Exception).
