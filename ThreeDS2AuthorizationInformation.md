@@ -20,7 +20,7 @@ To perform 3d secure authorization the [ThreeDS2AuthorizationInformation](ThreeD
 It is retrieved by
 
 ```PHP
-ThreeDS2AuthorizationInformation $threeds2AuthorizationInfo = $payment->getThreeds2Data()
+$threeds2AuthorizationInfo = $payment->getThreeds2Data()
 ````
 
 To finish the 3D secure authorization HTTP post must be called to the acs url.
