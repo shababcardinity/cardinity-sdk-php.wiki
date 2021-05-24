@@ -26,9 +26,9 @@ Full list of Exception catch
 
 ```PHP
 <?php
-  $payment = $client->call($method);
+  
 try {
-
+  $payment = $client->call($method);
 } catch (Cardinity\Exception\InvalidAttributeValue $exception $e) {
   foreach ($exception->getViolations() as $key => $violation) {
       array_push($errors, $violation->getPropertyPath() . ' ' . $violation->getMessage());
