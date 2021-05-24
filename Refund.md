@@ -1,6 +1,6 @@
 ## Refund
 
-class Refund
+class [Refund](Refund)
 extends [ResultObject](ResultObject)<br>
 
 To process a refund you have to create a new [Refund](Refund) object. You can retrieve individual refund for a specific payment as well as a list of all refunds for a specific payment. Refunds are identified by a UUID.
@@ -40,3 +40,28 @@ To process a refund you have to create a new [Refund](Refund) object. You can re
 | getDescription() | public string |  |
 | isApproved() | public boolean | Return true if payment approved |
 | isDeclined() | public boolean | Return true if payment rejected |
+
+
+#### Example
+
+```php
+<?php
+
+use Cardinity\Client;
+use Cardinity\Method\Refund;
+
+$client = Client::create([
+    'consumerKey' => 'YOUR_CONSUMER_KEY',
+    'consumerSecret' => 'YOUR_CONSUMER_SECRET',
+]);
+
+$method = new Refund\Create(
+    $payment->getId(),
+    10.00,
+    'my description'
+);
+/** @type Cardinity\Method\Refund\Refund */
+$refund = $client->call($method);
+
+?>
+```
