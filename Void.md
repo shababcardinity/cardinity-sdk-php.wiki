@@ -1,11 +1,10 @@
 ## VoidPayment
 
-class Settlement
+class [VoidPayment](VoidPayment)
 extends [ResultObject](ResultObject)<br>
 
 To void an authorized payment you use a [VoidPayment](VoidPayment) object. You can retrieve individual void for a specific [Payment](payment). [VoidPayment](VoidPayment) are identified by a UUID.
 
-Settlement is used to complete a transaction that his been authorized but not settled.
 
 #### Properties
 | Name          | Modifier & Type | Description   |
@@ -36,3 +35,75 @@ Settlement is used to complete a transaction that his been authorized but not se
 | getDescription() | public string |  |
 | isApproved() | public boolean | Return true if payment approved |
 | isDeclined() | public boolean | Return true if payment rejected |
+
+
+#### Example
+
+Creating VoidPayment
+
+```PHP
+<?php
+
+use Cardinity\Client;
+use Cardinity\Method\VoidPayment;
+
+$client = Client::create([
+    'consumerKey' => 'YOUR_CONSUMER_KEY',
+    'consumerSecret' => 'YOUR_CONSUMER_SECRET',
+]);
+
+$method = new VoidPayment\Create(
+    $payment->getId(),
+    'my description'
+);
+/** @type Cardinity\Method\VoidPayment\VoidPayment */
+$result = $client->call($method);
+
+?>
+```
+
+Get a existing VoidPayment
+
+```PHP
+<?php
+
+use Cardinity\Client;
+use Cardinity\Method\VoidPayment;
+
+$client = Client::create([
+    'consumerKey' => 'YOUR_CONSUMER_KEY',
+    'consumerSecret' => 'YOUR_CONSUMER_SECRET',
+]);
+
+$method = new VoidPayment\Get(
+    $payment->getId(),
+    $void->getId()
+);
+/** @type Cardinity\Method\VoidPayment\VoidPayment */
+$void = $client->call($method);
+
+?>
+```
+
+Get all VoidPayment
+
+```PHP
+<?php
+
+use Cardinity\Client;
+use Cardinity\Method\VoidPayment;
+
+$client = Client::create([
+    'consumerKey' => 'YOUR_CONSUMER_KEY',
+    'consumerSecret' => 'YOUR_CONSUMER_SECRET',
+]);
+
+$method = new VoidPayment\GetAll(
+    $payment->getId()
+);
+$result = $client->call($method);
+/** @type Cardinity\Method\VoidPayment\VoidPayment */
+$void = $result[0];
+
+?>
+```
