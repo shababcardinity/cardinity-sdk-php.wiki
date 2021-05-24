@@ -14,7 +14,7 @@ To perform 3d secure authorization the [AuthorizationInformation](AuthorizationI
 
 
 
-####Example
+#### Example
 
 It is retrieved by
 
