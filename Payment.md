@@ -53,7 +53,7 @@ Payment object contains all relevant information about a single payment. API met
 | isApproved() | public boolean | Return true if payment approved |
 | isDeclined() | public boolean | Return true if payment rejected |
 
-<br/>
+<br>
 #### Example
 
 Below example creates a [Client](Client) and executes the [Payment/Create](Payment) method
