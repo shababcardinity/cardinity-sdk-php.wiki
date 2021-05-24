@@ -44,6 +44,7 @@ To process a refund you have to create a new [Refund](Refund) object. You can re
 
 #### Example
 
+Creating refund
 ```php
 <?php
 
@@ -64,4 +65,26 @@ $method = new Refund\Create(
 $refund = $client->call($method);
 
 ?>
+```
+
+Get existing refund
+```php
+
+$method = new Refund\Get(
+    $payment->getId(),
+    $refund->getId()
+);
+/** @type Cardinity\Method\Refund\Refund */
+$refund = $client->call($method);
+```
+
+Get all refunds
+```php
+
+$method = new Refund\GetAll(
+    $payment->getId()
+);
+$result = $client->call($method);
+/** @type Cardinity\Method\Refund\Refund */
+$refund = $result[0];
 ```
