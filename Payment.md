@@ -106,8 +106,29 @@ $method = new Payment\Create([
     ],
 ]);
 ```
+
+If payment is pending 3d secure authorization will be required. You can determine status of payment and authorization version both from Payment
+```PHP
+if ($payment->getStatus() == 'pending') {
+    // check if passed through 3D secure version 2
+    if ($payment->isThreedsV2()) {
+        // If payment require 3ds v2 authorization response will have [ThreeDS2AuthorizationInformation](ThreeDS2AuthorizationInformation)
+        $creq = $payment->getThreeds2Data()->getCreq();
+        $paymentId = $payment->getId();
+
+        //Generate POST request using the provided data here
+    } elseif ($payment->isThreedsV1()) {
+        // If payment require 3ds v1 authorization response will have [AuthorizationInformation](AuthorizationInformation)
+        $url = $payment->getAuthorizationInformation()->getUrl();
+        $data = $payment->getAuthorizationInformation()->getData();
+
+        //Generate POST request using the provided data here
+    }
+}
+```
+
 In case payment could not be processed exception will be thrown.
-See Error Codes section for detailed list.
+See [Error Codes](https://developers.cardinity.com/api/v1/?php#response-error-codes) section for detailed list.
 
 ```PHP
 try {
@@ -118,20 +139,7 @@ try {
       if ($status == 'approved') {
           // Payment is approved
       } elseif ($status == 'pending') {
-          // check if passed through 3D secure version 2
-          if ($payment->isThreedsV2()) {
-              // If payment require 3ds v2 authorization response will have [ThreeDS2AuthorizationInformation](ThreeDS2AuthorizationInformation)
-              $creq = $payment->getThreeds2Data()->getCreq();
-              $paymentId = $payment->getId();
-
-              //Generate POST request using the provided data here
-          } elseif ($payment->isThreedsV1()) {
-              // If payment require 3ds v1 authorization response will have [AuthorizationInformation](AuthorizationInformation)
-              $url = $payment->getAuthorizationInformation()->getUrl();
-              $data = $payment->getAuthorizationInformation()->getData();
-
-              //Generate POST request using the provided data here
-          }
+          // Process 3d secure steps
       }
   } catch (Cardinity\Exception\InvalidAttributeValue $exception) {
       foreach ($exception->getViolations() as $key => $violation) {
@@ -151,8 +159,7 @@ try {
       }
   } catch (Exception $exception) {
       $errors = [
-          $exception->getMessage(),
-          //$exception->getPrevious()->getMessage()
+          $exception->getMessage()
       ];
   }
 ```
