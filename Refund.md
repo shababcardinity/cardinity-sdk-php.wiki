@@ -69,6 +69,15 @@ $refund = $client->call($method);
 
 Get existing refund
 ```php
+<?php
+
+use Cardinity\Client;
+use Cardinity\Method\Refund;
+
+$client = Client::create([
+    'consumerKey' => 'YOUR_CONSUMER_KEY',
+    'consumerSecret' => 'YOUR_CONSUMER_SECRET',
+]);
 
 $method = new Refund\Get(
     $payment->getId(),
@@ -80,6 +89,15 @@ $refund = $client->call($method);
 
 Get all refunds
 ```php
+<?php
+
+use Cardinity\Client;
+use Cardinity\Method\Refund;
+
+$client = Client::create([
+    'consumerKey' => 'YOUR_CONSUMER_KEY',
+    'consumerSecret' => 'YOUR_CONSUMER_SECRET',
+]);
 
 $method = new Refund\GetAll(
     $payment->getId()
