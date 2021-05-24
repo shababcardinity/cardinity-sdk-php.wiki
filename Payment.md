@@ -58,8 +58,7 @@ Payment object contains all relevant information about a single payment. API met
 
 Below example creates a [Client](Client) and executes the [Payment/Create](Payment) method
 
-`
-<?php
+`<?php
 
 use Cardinity\Client;
 use Cardinity\Method\Payment;
@@ -151,6 +150,4 @@ try {
       ];
   }
 
-  //There are other exceptions. For a full list and example of capturing all available 0here [Exception](Exception).
-
-`
+  //There are other exceptions. For a full list and example of capturing all available 0here [Exception](Exception).`
