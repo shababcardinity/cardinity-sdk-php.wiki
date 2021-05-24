@@ -19,7 +19,7 @@ To perform 3d secure authorization the [AuthorizationInformation](AuthorizationI
 It is retrieved by
 
 ```PHP
-AuthorizationInformation $authorizationInformation = $payment->getAuthorizationInformation()
+$authorizationInformation = $payment->getAuthorizationInformation()
 ````
 
 To finish the 3D secure authorization HTTP post must be called to the acs url.
