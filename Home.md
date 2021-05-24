@@ -13,6 +13,7 @@ You can download the [latest release](https://github.com/cardinity/cardinity-sdk
 
 
 ### SDK Classes
+|           |
 | ------------- |
 |[<b>AuthorizationInformation →<b>](AuthorizationInformation)|
 |[<b>Client →<b>](Client)|
