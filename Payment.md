@@ -142,7 +142,7 @@ try {
       ];
   }
 ```
-There are other exceptions. For a full list and example of capturing all available 0here [Exception](Exception).
+There are other exceptions. For a full list and example of capturing all available here [Exception](Exception).
 
 
 If payment is pending 3d secure authorization will be required. You can determine status of payment and authorization version both from Payment
