@@ -1,9 +1,9 @@
 ## Settlement
 
-class Settlement
+class [Settlement](Settlement)
 extends [ResultObject](ResultObject)<br>
 
-Settlement object contains all relevant information about a settlement. API method Settlement\Create() will generate a settlement obj.
+[Settlement](Settlement) object contains all relevant information about a settlement. API method Settlement\Create() will generate a settlement obj.
 
 Settlement is used to complete a transaction that his been authorized but not settled.
 
@@ -41,3 +41,76 @@ Settlement is used to complete a transaction that his been authorized but not se
 | getDescription() | public string |  |
 | isApproved() | public boolean | Return true if payment approved |
 | isDeclined() | public boolean | Return true if payment rejected |
+
+
+#### Example
+
+Settle a authorized payment.
+```PHP
+<?php
+
+use Cardinity\Client;
+use Cardinity\Method\Settlement;
+
+$client = Client::create([
+    'consumerKey' => 'YOUR_CONSUMER_KEY',
+    'consumerSecret' => 'YOUR_CONSUMER_SECRET',
+]);
+
+$method = new Settlement\Create(
+    $payment->getId(),
+    10.00,
+    'my description'
+);
+/** @type Cardinity\Method\Settlement\Settlement */
+$result = $client->call($method);
+
+?>
+```
+
+Getting a existing Settlement
+
+```PHP
+<?php
+
+use Cardinity\Client;
+use Cardinity\Method\Settlement;
+
+$client = Client::create([
+    'consumerKey' => 'YOUR_CONSUMER_KEY',
+    'consumerSecret' => 'YOUR_CONSUMER_SECRET',
+]);
+
+$method = new Settlement\Get(
+    $payment->getId(),
+    $settlement->getId()
+);
+/** @type Cardinity\Method\Settlement\Settlement */
+$settlement = $client->call($method);
+
+?>
+```
+
+
+Getting All settlements
+
+```PHP
+<?php
+
+use Cardinity\Client;
+use Cardinity\Method\Settlement;
+
+$client = Client::create([
+    'consumerKey' => 'YOUR_CONSUMER_KEY',
+    'consumerSecret' => 'YOUR_CONSUMER_SECRET',
+]);
+
+$method = new Settlement\GetAll(
+    $payment->getId()
+);
+$result = $client->call($method);
+/** @type Cardinity\Method\Settlement\Settlement */
+$settlement = $result[0];
+
+?>
+```
