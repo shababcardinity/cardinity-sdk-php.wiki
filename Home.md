@@ -4,6 +4,18 @@ This is official PHP client library for [Cardinity's](https://developers.cardini
 Library includes all the functionality provided by API. Library was designed to be flexible and self-explanatory for developers to implement.
 
 ### SDK Classes
+[<b>AuthorizationInformation →<b>](AuthorizationInformation)
+[<b>AuthorizationInformation →<b>](AuthorizationInformation)
+[<b>AuthorizationInformation →<b>](AuthorizationInformation)
+[<b>AuthorizationInformation →<b>](AuthorizationInformation)
+Client
+Payment
+PaymentInstrumentInterface
+Refund
+ResultObject
+Settlements
+ThreeDS2AuthorizationInformation
+Void
 [<b>Payment →</b>](Payment)<br>
 [<b>Refund →</b>](Refund)<br>
 [<b>Settlement →</b>](Settlement)<br>
